@@ -1,4 +1,4 @@
-git# Makefile do projeto Lista de Compras.
+# Makefile do projeto Lista de Compras.
 # Uso, na pasta do projeto:  make | make test | make test-falha | make docs | make clean
 # No Windows (MinGW/MSYS2), use mingw32-make no lugar de make.
 
@@ -26,7 +26,7 @@ compras$(EXE): main.c $(LISTA) $(PILHA)
 	$(CC) $(CFLAGS) main.c $(LISTA) $(PILHA) -o $@
 
 run: compras$(EXE)
-	./compras$(EXE)
+	"$(CURDIR)/compras$(EXE)"
 
 teste_lista$(EXE): Testes/teste_lista.c $(LISTA)
 	$(CC) $(CFLAGS) $(SAN) Testes/teste_lista.c $(LISTA) -o $@
@@ -36,8 +36,8 @@ teste_pilha$(EXE): Testes/teste_pilha.c $(PILHA)
 
 # Testes unitários da lista e da pilha.
 test: teste_lista$(EXE) teste_pilha$(EXE)
-	./teste_lista$(EXE)
-	./teste_pilha$(EXE)
+	"$(CURDIR)/teste_lista$(EXE)"
+	"$(CURDIR)/teste_pilha$(EXE)"
 
 # Faz cada alocação, malloc/realloc, falhar, uma de cada vez.
 # O -include troca malloc/realloc pelas versões que podem falhar de propósito.
@@ -46,7 +46,7 @@ teste_falha_alocacao$(EXE): Testes/teste_falha_alocacao.c $(FALHA) $(LISTA) $(PI
 	    Testes/teste_falha_alocacao.c $(FALHA) $(LISTA) $(PILHA) -o $@
 
 test-falha: teste_falha_alocacao$(EXE)
-	./teste_falha_alocacao$(EXE)
+	"$(CURDIR)/teste_falha_alocacao$(EXE)"
 
 # Gera a documentação HTML em docs/html (precisa do Doxygen).
 docs:
