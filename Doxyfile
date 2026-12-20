@@ -1,0 +1,15 @@
+# Doxyfile. Gerar a documentação:  doxygen Doxyfile   (ou: make docs)
+PROJECT_NAME           = "Lista de Compras"
+PROJECT_BRIEF          = "Lista dupla circular com sentinela e iteradores + pilha dinâmica de desfazer"
+OUTPUT_DIRECTORY       = docs
+OUTPUT_LANGUAGE        = Brazilian
+OPTIMIZE_OUTPUT_FOR_C  = YES
+INPUT                  = README.md docs/DOCUMENTACAO.md Listas/lista.h Pilhas/pilha.h item.h acao.h
+USE_MDFILE_AS_MAINPAGE = README.md
+FILE_PATTERNS          = *.h *.md
+EXTRACT_ALL            = NO
+WARN_IF_UNDOCUMENTED   = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+JAVADOC_AUTOBRIEF      = YES
