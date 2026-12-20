@@ -261,13 +261,28 @@ static void listar(const Lista *lista)
     printf("Total: %lu %s.\n", total_unidades, total_unidades == 1 ? "item" : "itens");
 }
 
+static const char *descricao_da_acao(TipoAcao tipo)
+{
+    switch (tipo) {
+    case ACAO_ADICIONAR:
+        return "adição";
+    case ACAO_REMOVER:
+        return "remoção";
+    case ACAO_MARCAR:
+        return "marcação";
+    }
+    return "ação";
+}
+
 static void desfazer(Lista *lista, Pilha *historico)
 {
-    Acao acao;
-    if (!pilha_desempilhar(historico, &acao)) {
+    if (pilha_vazia(historico)) {
         puts("Não há nada para desfazer.");
         return;
     }
+    Acao acao;
+    if (!pilha_desempilhar(historico, &acao))
+        return;
     int ok = 0;
     Iterador *it;
     switch (acao.tipo) {
@@ -304,23 +319,20 @@ static void desfazer(Lista *lista, Pilha *historico)
         puts("Não foi possível desfazer; o histórico foi reiniciado.");
         return;
     }
-    switch (acao.tipo) {
-    case ACAO_ADICIONAR:
-        printf("Desfeito: adição de \"%s\".\n", acao.item.nome);
-        break;
-    case ACAO_REMOVER:
-        printf("Desfeito: remoção de \"%s\".\n", acao.item.nome);
-        break;
-    case ACAO_MARCAR:
-        printf("Desfeito: marcação de \"%s\".\n", acao.item.nome);
-        break;
-    }
+    printf("Desfeito: %s de \"%s\".\n", descricao_da_acao(acao.tipo), acao.item.nome);
 }
 
 static void mostrar_historico(const Pilha *historico)
 {
     printf("Ações no histórico: %lu (capacidade da pilha: %lu).\n",
            (unsigned long)pilha_tamanho(historico), (unsigned long)pilha_capacidade(historico));
+    if (pilha_vazia(historico)) {
+        puts("Nenhuma ação para desfazer.");
+        return;
+    }
+    Acao topo;
+    if (pilha_topo(historico, &topo))
+        printf("Próxima ação a desfazer: %s de \"%s\".\n", descricao_da_acao(topo.tipo), topo.item.nome);
 }
 
 static void mostrar_menu(void)
@@ -335,7 +347,7 @@ static void mostrar_menu(void)
     puts(" 7 - Marcar/desmarcar como comprado");
     puts(" 8 - Listar itens");
     puts(" 9 - Desfazer a última ação");
-    puts("10 - Ver o histórico");
+    puts("10 - Ver o histórico (pilha)");
     puts(" 0 - Sair");
 }
 

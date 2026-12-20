@@ -62,7 +62,7 @@ Lista *lista_criar(void)
     return l;
 }
 
-void lista_limpar(Lista *l)
+void lista_destruir(Lista *l)
 {
     if (l == NULL)
         return;
@@ -72,16 +72,6 @@ void lista_limpar(Lista *l)
         free(p);
         p = prox;
     }
-    l->sentinela->ant = l->sentinela;
-    l->sentinela->prox = l->sentinela;
-    l->tamanho = 0;
-}
-
-void lista_destruir(Lista *l)
-{
-    if (l == NULL)
-        return;
-    lista_limpar(l);
     free(l->sentinela);
     free(l);
 }
@@ -94,22 +84,6 @@ int lista_vazia(const Lista *l)
 size_t lista_tamanho(const Lista *l)
 {
     return l == NULL ? 0 : l->tamanho;
-}
-
-int lista_primeiro(const Lista *l, T *valor)
-{
-    if (lista_vazia(l) || valor == NULL)
-        return 0;
-    *valor = l->sentinela->prox->valor;
-    return 1;
-}
-
-int lista_ultimo(const Lista *l, T *valor)
-{
-    if (lista_vazia(l) || valor == NULL)
-        return 0;
-    *valor = l->sentinela->ant->valor;
-    return 1;
 }
 
 int lista_inserir_inicio(Lista *l, T valor)
@@ -162,18 +136,6 @@ Iterador *lista_inicio(Lista *l)
     return it;
 }
 
-Iterador *lista_final(Lista *l)
-{
-    if (l == NULL)
-        return NULL;
-    Iterador *it = malloc(sizeof *it);
-    if (it == NULL)
-        return NULL;
-    it->lista = l;
-    it->atual = l->sentinela->ant;
-    return it;
-}
-
 int lista_inserir_antes(Lista *l, Iterador *it, T valor)
 {
     if (!iterador_da_lista(l, it))
@@ -198,17 +160,6 @@ int lista_remover(Lista *l, Iterador *it, T *valor)
     return 1;
 }
 
-Iterador *iterador_clonar(const Iterador *it)
-{
-    if (it == NULL)
-        return NULL;
-    Iterador *copia = malloc(sizeof *copia);
-    if (copia == NULL)
-        return NULL;
-    *copia = *it;
-    return copia;
-}
-
 void iterador_destruir(Iterador *it)
 {
     free(it);
@@ -227,14 +178,6 @@ int iterador_avancar(Iterador *it)
     return iterador_valido(it);
 }
 
-int iterador_voltar(Iterador *it)
-{
-    if (!iterador_valido(it))
-        return 0;
-    it->atual = it->atual->ant;
-    return iterador_valido(it);
-}
-
 int iterador_obter(const Iterador *it, T *valor)
 {
     if (!iterador_valido(it) || valor == NULL)
@@ -249,9 +192,4 @@ int iterador_alterar(Iterador *it, T valor)
         return 0;
     it->atual->valor = valor;
     return 1;
-}
-
-int iterador_igual(const Iterador *a, const Iterador *b)
-{
-    return a != NULL && b != NULL && a->lista == b->lista && a->atual == b->atual;
 }
