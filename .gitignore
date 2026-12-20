@@ -1,0 +1,11 @@
+# Binários e objetos
+*.o
+*.exe
+compras
+teste_lista
+teste_pilha
+teste_falha_alocacao
+
+# Documentação gerada 
+docs/html/
+docs/latex/
