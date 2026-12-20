@@ -5,13 +5,13 @@
 static int verificacoes;
 static int falhas;
 
-#define VERIFICAR(condicao)                                                
-    do {                                                                   
-        verificacoes++;                                                    
-        if (!(condicao)) {                                                 
-            falhas++;                                                      
-            printf("    FALHOU: %s (linha %d)\n", #condicao, __LINE__);    
-        }                                                                  
+#define VERIFICAR(condicao) \
+    do { \
+        verificacoes++; \
+        if (!(condicao)) { \
+            falhas++; \
+            printf("    FALHOU: %s (linha %d)\n", #condicao, __LINE__); \
+        } \
     } while (0)
 
 static void executar(const char *nome, void (*teste)(void))
